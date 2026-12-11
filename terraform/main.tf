@@ -1,4 +1,13 @@
 terraform {
+  backend "s3" {
+    bucket       = "clippy-tfstate-atish-686699774218"
+    key          = "clippy/staging/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}
+terraform {
   required_version = ">= 1.10"
   required_providers {
     aws = {
